@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+</head>
+<body>
+  <h2>Weather Information</h2>
+  <div id="weather"></div>
+
+  <script>
+    const API_KEY = "YOUR_REAL_API_KEY";  // Replace with your actual key
+    const city = "Vizianagaram";
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
+
+    fetch(url)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById("weather").innerHTML = `
+          <p><strong>City:</strong> ${city}</p>
+          <p><strong>Description:</strong> ${data.weather[0].description}</p>
+          <p><strong>Temperature:</strong> ${data.main.temp} °C</p>
+        `;
+      })
+      .catch(error => {
+        document.getElementById("weather").innerHTML = `
+          <p style="color:red;">Error fetching weather data: ${error.message}</p>
+        `;
+        console.error("Error fetching weather data:", error);
+      });
+  </script>
+</body>
+</html>

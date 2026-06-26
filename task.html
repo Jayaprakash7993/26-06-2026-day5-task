@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show/Hide Data Example</title>
+</head>
+<body>
+  <h1>Friends List</h1>
+
+ 
+  <button id="showBtn">Show Data</button>
+  <button id="hideBtn" style="display:none;">Hide Data</button>
+
+  
+  <div id="dataContainer" style="display:none;"></div>
+
+  <script>
+    let people = [
+      { name: "Prakash", age: 23, city: "India" },
+      { name: "Jay", age: 25, city: "USA" }, 
+      { name: "Ravi", age: 20, city: "UK" }
+    ];
+
+    let showBtn = document.getElementById("showBtn");
+    let hideBtn = document.getElementById("hideBtn");
+    let dataContainer = document.getElementById("dataContainer");
+
+    showBtn.addEventListener("click", () => {
+      
+      let table = "<table border='1' cellpadding='5'><tr><th>Name</th><th>Age</th><th>City</th></tr>";
+      people.forEach(person => {
+        table += `<tr><td>${person.name}</td><td>${person.age}</td><td>${person.city}</td></tr>`;
+      });
+      table += "</table>";
+
+      dataContainer.innerHTML = table;
+      dataContainer.style.display = "block";
+
+      showBtn.style.display = "none";
+      hideBtn.style.display = "inline-block";
+    });
+
+    hideBtn.addEventListener("click", () => {
+      dataContainer.innerHTML = "";
+      dataContainer.style.display = "none";
+
+      hideBtn.style.display = "none";
+      showBtn.style.display = "inline-block";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Monthend</h1>
+  <h2>Jayprakash</h2>
+
+  <!-- Buttons -->
+  <button id="clickbtn">Show Data</button>
+  <button id="cancelbtn" style="display:none;">Hide Data</button>
+  <div id="databtn" style="display:none;"></div>
+
+  <script>
+    let data = [
+      { "name": "Prakash", "age": 23, "city": "India" },
+      { "name": "Jay", "age": 25, "city": "USA" },
+      { "name": "Ravi", "age": 20, "city": "UK" }
+    ];
+
+    let clickbtn = document.getElementById("clickbtn");
+    let cancelbtn = document.getElementById("cancelbtn");
+    let databtn = document.getElementById("databtn");
+
+    clickbtn.addEventListener("click", () => {
+      databtn.textContent = JSON.stringify(data, null, 2);
+      databtn.style.display = "block";
+
+      clickbtn.style.display = "none";   
+      cancelbtn.style.display = "inline-block"; 
+    });
+
+    cancelbtn.addEventListener("click", () => {
+      databtn.textContent = "";          
+      databtn.style.display = "none";
+
+      cancelbtn.style.display = "none"
+      clickbtn.style.display = "inline-block"
+    });
+  </script>
+</body>
+</html>
